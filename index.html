@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -61,7 +61,7 @@
                 <div class="chart-container h-80">
                     <canvas id="hypertrophyFocusChart"></canvas>
                 </div>
-                <p class="text-center mt-4 text-gray-600">This radar chart illustrates the primary focus of the Hypertrophy phase: building a muscle foundation while incorporating elements of power and mobility.</p>
+                <p class="text-center mt-4 text-gray-600">This chart illustrates the primary focus of the Hypertrophy phase: building a muscle foundation while incorporating elements of power and mobility.</p>
             </div>
 
             <div class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
@@ -142,7 +142,7 @@
                 <div class="chart-container h-80">
                     <canvas id="strengthFocusChart"></canvas>
                 </div>
-                <p class="text-center mt-4 text-gray-600">This radar chart illustrates the primary focus of the Strength phase, prioritizing max strength gains.</p>
+                <p class="text-center mt-4 text-gray-600">This chart illustrates the primary focus of the Strength phase, prioritizing max strength gains.</p>
             </div>
 
             <div class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
@@ -219,7 +219,7 @@
                 <div class="chart-container h-80">
                     <canvas id="powerFocusChart"></canvas>
                 </div>
-                <p class="text-center mt-4 text-gray-600">This radar chart illustrates the primary focus of the Power phase, laser-focused on maximizing the speed of force production.</p>
+                <p class="text-center mt-4 text-gray-600">This chart illustrates the primary focus of the Power phase, laser-focused on maximizing the speed of force production.</p>
             </div>
 
             <div class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
@@ -332,7 +332,11 @@
             teal: '#66A5AD',
             darkGreen: '#003B46',
             lightBlue: '#C4DFE6',
-            accent: '#F3A712'
+            accent: '#F3A712',
+            red: '#ff6384',
+            green: '#34a584',
+            newBlue: '#36a5eb',
+            yellow: '#ffcd56'
         };
 
         new Chart(document.getElementById('cycleTimelineChart'), {
@@ -380,13 +384,18 @@
         });
 
         new Chart(document.getElementById('hypertrophyFocusChart'), {
-            type: 'radar',
+            type: 'doughnut',
             data: {
                 labels: ['Strength', 'Power', 'Hypertrophy', 'Mobility'],
                 datasets: [{
                     label: 'Focus',
-                    data: [7, 7, 10, 7],
-                    backgroundColor: 'rgba(102, 165, 173, 0.2)',
+                    data: [8, 12, 20, 12],
+                    backgroundColor: [
+                        vibrantPalette.red,
+                        vibrantPalette.newBlue,
+                        vibrantPalette.yellow,
+                        vibrantPalette.green
+                    ],
                     borderColor: vibrantPalette.teal,
                     pointBackgroundColor: vibrantPalette.teal
                 }]
@@ -453,13 +462,18 @@
         });
 
         new Chart(document.getElementById('strengthFocusChart'), {
-            type: 'radar',
+            type: 'doughnut',
             data: {
                 labels: ['Strength', 'Power', 'Hypertrophy', 'Mobility'],
                 datasets: [{
                     label: 'Focus',
-                    data: [10, 7, 5, 7],
-                    backgroundColor: 'rgba(102, 165, 173, 0.2)',
+                    data: [20, 10, 7, 10],
+                    backgroundColor: [
+                        vibrantPalette.red,
+                        vibrantPalette.newBlue,
+                        vibrantPalette.yellow,
+                        vibrantPalette.green
+                    ],
                     borderColor: vibrantPalette.teal,
                     pointBackgroundColor: vibrantPalette.teal
                 }]
@@ -526,13 +540,18 @@
         });
 
         new Chart(document.getElementById('powerFocusChart'), {
-            type: 'radar',
+            type: 'doughnut',
             data: {
                 labels: ['Strength', 'Power', 'Hypertrophy', 'Mobility'],
                 datasets: [{
                     label: 'Focus',
-                    data: [8, 10, 6, 7],
-                    backgroundColor: 'rgba(102, 165, 173, 0.2)',
+                    data: [8, 25, 4, 8],
+                    backgroundColor: [
+                        vibrantPalette.red,
+                        vibrantPalette.newBlue,
+                        vibrantPalette.yellow,
+                        vibrantPalette.green
+                    ],
                     borderColor: vibrantPalette.teal,
                     pointBackgroundColor: vibrantPalette.teal
                 }]
@@ -600,3 +619,4 @@
     </script>
 </body>
 </html>
+
